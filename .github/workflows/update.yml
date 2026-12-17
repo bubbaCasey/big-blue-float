@@ -27,7 +27,9 @@ jobs:
 
       - name: Download latest MBARI data and rebuild pages
         run: |
-          python build.py template.html docs docs/data.json || code=$?
+          OLD=docs/data.json
+          if [ "${{ github.event_name }}" = "push" ]; then OLD=""; fi   # page code changed: always rebuild
+          python build.py template.html docs $OLD || code=$?
           if [ "${code:-0}" != "0" ] && [ "$code" != "3" ]; then exit $code; fi
 
       - name: Commit if anything changed
