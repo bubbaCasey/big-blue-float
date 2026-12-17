@@ -244,7 +244,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
   </div>
 </section>
 
-<footer>Data: GO-BGC / MBARI FloatViz file for float WMO 1902753 (UW 23357), file dated Dec 14, 2026. This page checks for new dives every day; last checked Dec 15, 2026. Backscatter is shown ×10⁻⁴ so the numbers are easier to read. Swampscott High School adopted this float through the Adopt a Float program.</footer>
+<footer>Data: GO-BGC / MBARI FloatViz file for float WMO 1902753 (UW 23357), file dated Dec 14, 2026. This page checks for new dives every day; last checked Dec 17, 2026. Backscatter is shown ×10⁻⁴ so the numbers are easier to read. Swampscott High School adopted this float through the Adopt a Float program.</footer>
 </div>
 
 <script>
@@ -555,8 +555,9 @@ function renderAll(){baseFont(); if(view==='one') renderOne(); else renderCompar
 document.getElementById('tab-one').addEventListener('click',()=>showView('one'));
 document.getElementById('tab-cmp').addEventListener('click',()=>showView('cmp'));
 if(PROFILES.length<2) document.getElementById('tab-cmp').hidden=true;
-if(PENDING.length){const el=document.getElementById('pending'); el.hidden=false; el.style.marginTop='8px';
-  el.innerHTML='<b>Coming soon:</b> '+PENDING.map(p=>'profile '+p.cycle+' ('+shortDate(p)+')').join(', ')+' is on its way: the float has sent only part of that dive so far. It will appear here automatically once the whole profile is in.';}
+const PEND=PENDING.filter(p=>Date.now()-utcDate(p)<21*864e5);
+if(PEND.length){const el=document.getElementById('pending'); el.hidden=false; el.style.marginTop='8px';
+  el.innerHTML='<b>Coming soon:</b> '+PEND.map(p=>'profile '+p.cycle+' ('+shortDate(p)+')').join(', ')+' is on its way: the float has sent only part of that dive so far. It will appear here automatically once the whole profile is in.';}
 
 pdOptions(document.getElementById('selP'),S.p);
 document.getElementById('selP').addEventListener('change',e=>{S.p=+e.target.value; renderOne();});
